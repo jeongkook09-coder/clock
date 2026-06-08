@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Clock</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .frame {
+      aspect-ratio: 1080 / 1920;
+      max-width: calc(100vw - 48px);
+      max-height: calc(100vh - 48px);
+      width: auto; height: auto;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      border-radius: 6px;
+      overflow: hidden;
+      background: white;
+    }
+    .frame svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.83" clip-path="url(#clip0_12_5869)">
+        <rect width="1080" height="1920" fill="white"/>
+
+        <!-- 큰 검정 공룡 (60분 씬에서 숨김) -->
+        <g id="big-dino">
+          <path d="M624.654 222V280.513H705.288V414.258H755.684V514.567H765.762V639.952H796V832.211H775.842V955.367H698.568V1041.41H597.777V1105.83H573.587V1269.44H493.627V1332.36H488.922V1345.46H473.469V1481.99H460.029V1615.73H375.365V1440.19H318.25V1423.47H278.605V1456.91H261.808V1615.73H177.144V1557.22H153.625V1398.4H136.827V1332.36H110.621V1298.09H89.791V1222.86H52.834V1105.83H32.6758V1072.39H-11V882.365H46.1152V807.134H89.791V673.389H150.266V639.952H259.119V632.847H342.44V615.101H375.365V548.003H409.635V547.333H388.132V357.304H409.635V355.745H459.358V230.358H544.021V222H624.654Z" fill="black"/>
+        </g>
+
+        <!-- 바닥 -->
+        <rect id="ground" x="-1" y="1616" width="1141" height="510" fill="#D9D9D9"/>
+
+        <!-- 작은 공룡 (이동용) -->
+        <g id="small-dino">
+          <path id="small-dino-body" d="M890 1450H915.2V1465H930V1465.19H936.4V1487.92H930V1488H940.2V1496.03H950V1498.15H974.8V1499H1007.2V1503H1025.2V1519H1038.2V1528H1055.2V1550.73H1042.2V1554.73H1036.2V1568.73H1025.2V1577.73H1019V1581.83H1011.2V1589.73H1006.2V1608.73H999.2V1615.73H974V1596.73H969V1592.73H957.2V1594.73H940.2V1615.73H915V1599.73H911V1583.4H906.4V1581.83H905V1574.31H881.2V1554.73H874V1547.03H844V1536.73H821V1522H815V1499H824V1484H827V1472H842V1456H866V1449H890V1450Z" fill="#0062FF"/>
+          <rect id="small-dino-eye" x="847" y="1490" width="13.2" height="21.5967" fill="black"/>
+        </g>
+
+        <!-- ── 60분 씬 (평소엔 숨김) ── -->
+        <g id="scene-60" display="none">
+          <!-- 빨간 공룡 (오른쪽, 원래 위치) -->
+          <path d="M535 1450H560.2V1465H575V1465.19H581.4V1487.92H575V1488H585.2V1496.03H595V1498.15H619.8V1499H652.2V1503H670.2V1519H683.2V1528H700.2V1550.73H687.2V1554.73H681.2V1568.73H670.2V1577.73H664V1581.83H656.2V1589.73H651.2V1608.73H644.2V1615.73H619V1596.73H614V1592.73H602.2V1594.73H585.2V1615.73H560V1599.73H556V1583.4H551.4V1581.83H550V1574.31H526.2V1554.73H519V1547.03H489V1536.73H466V1522H460V1499H469V1484H472V1472H487V1456H511V1449H535V1450Z" fill="#FF002B"/>
+          <rect x="492" y="1490" width="13.2" height="21.5967" fill="black"/>
+          <!-- 파란 공룡 (왼쪽, 반전) -->
+          <path d="M386.2 1450H361V1465H346.2V1465.19H339.8V1487.92H346.2V1488H336V1496.03H326.2V1498.15H301.4V1499H269V1503H251V1519H238V1528H221V1550.73H234V1554.73H240V1568.73H251V1577.73H257.2V1581.83H265V1589.73H270V1608.73H277V1615.73H302.2V1596.73H307.2V1592.73H319V1594.73H336V1615.73H361.2V1599.73H365.2V1583.4H369.8V1581.83H371.2V1574.31H395V1554.73H402.2V1547.03H432.2V1536.73H455.2V1522H461.2V1499H452.2V1484H449.2V1472H434.2V1456H410.2V1449H386.2V1450Z" fill="#0062FF"/>
+          <rect transform="matrix(-1 0 0 1 429.2 1490)" width="13.2" height="21.5967" fill="black"/>
+          <!-- 작은 하트 -->
+          <path d="M445.972 1349.31H453.351V1353.05H468.793V1368.5H468.817V1349.31H480.156V1338H504.042V1353.09H504.018V1356.48H515.997V1388.24H501.406V1401.11H491.108V1404.54H485.1V1412.27H469.651V1426H454.203V1412.27H438.755V1401.11H422.449V1387.03H422.448V1388.24H407V1356.48H420.665V1349.31H420.828V1338H445.972V1349.31Z" fill="#FF0000"/>
+          <!-- 작은 하트 위쪽 고정 마스크 -->
+          <rect x="407" y="1300" width="110" height="38" fill="white"/>
+          <!-- 작은 하트 동적 마스크 -->
+          <rect id="small-heart-mask" x="407" y="1338" width="110" height="88" fill="white"/>
+        </g>
+
+        <!-- 오른쪽 위 큰 하트 -->
+        <path d="M904.172 97.1143H912.725V101.443H930.624V119.35H930.652V97.1143H943.795V84H971.48V101.485H971.452V105.423H985.338V142.229H968.425V157.151H956.489V161.131H949.525V170.084H931.619V168.094H931.618V186H913.713V170.084H895.807V157.151H876.907V140.828H876.906V142.229H859V105.423H874.839V97.1143H875.028V84H904.172V97.1143Z" fill="#FF0000"/>
+        <!-- 큰 하트 위쪽 고정 마스크 -->
+        <rect x="815" y="0" width="221" height="84" fill="white"/>
+        <!-- 큰 하트 동적 마스크 -->
+        <rect id="heart-mask" x="815" y="84" width="221" height="102" fill="white"/>
+      </g>
+      <defs>
+        <clipPath id="clip0_12_5869">
+          <rect width="1080" height="1920" fill="white"/>
+        </clipPath>
+      </defs>
+    </svg>
+  </div>
+
+  <script>
+    const mask        = document.getElementById('heart-mask');
+    const smallMask   = document.getElementById('small-heart-mask');
+    const ground      = document.getElementById('ground');
+    const bigDino     = document.getElementById('big-dino');
+    const smallDino   = document.getElementById('small-dino');
+    const scene60     = document.getElementById('scene-60');
+
+    const HEART_TOP = 84;
+    const HEART_H   = 102;
+    const SMALL_HEART_TOP = 1338;
+    const SMALL_HEART_H   = 88;
+
+    let prevSec   = -1;
+    let fullHeart = false;
+    let dinoMin   = new Date().getMinutes();
+    let is60Scene = false; // 60분 씬 여부
+
+    const TOTAL_MOVE = 355;
+    const TOTAL_MIN  = 59;
+
+    function lerpColor(t) {
+      const r = Math.round(0x00 + (0xFF - 0x00) * t);
+      const g = Math.round(0x62 + (0x00 - 0x62) * t);
+      const b = Math.round(0xFF + (0x2B - 0xFF) * t);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function updateDino(min) {
+      const t = Math.min(min, TOTAL_MIN) / TOTAL_MIN;
+      const offsetX = -(TOTAL_MOVE * t);
+      smallDino.setAttribute('transform', `translate(${offsetX}, 0)`);
+      document.getElementById('small-dino-body').setAttribute('fill', lerpColor(t));
+    }
+
+    function enter60Scene() {
+      is60Scene = true;
+      bigDino.setAttribute('display', 'none');
+      smallDino.setAttribute('display', 'none');
+      scene60.setAttribute('display', 'block');
+      ground.setAttribute('fill', '#00AA4D');
+      // 작은 하트 마스크 초기화 (완전히 가림)
+      smallMask.setAttribute('height', SMALL_HEART_H);
+    }
+
+    function exit60Scene() {
+      is60Scene = false;
+      bigDino.setAttribute('display', 'block');
+      smallDino.setAttribute('display', 'block');
+      scene60.setAttribute('display', 'none');
+      ground.setAttribute('fill', '#D9D9D9');
+      // 공룡 위치 리셋
+      dinoMin = 0;
+      updateDino(0);
+      // 큰 하트 마스크 리셋
+      mask.setAttribute('height', HEART_H);
+    }
+
+    function updateBigHeart(sec) {
+      if (is60Scene) return; // 60분 씬 중엔 큰 하트 완전히 건드리지 않음
+      if (sec === 0) {
+        fullHeart = true;
+        mask.setAttribute('height', 0);
+        // 하트 완성 → 공룡 이동
+        dinoMin = (dinoMin + 1) % 60;
+        if (dinoMin === 0) {
+          // 59→60: 60분 씬 진입
+          enter60Scene();
+        } else {
+          updateDino(dinoMin);
+        }
+        return;
+      }
+      if (sec === 1 && fullHeart) {
+        fullHeart = false;
+        if (is60Scene) return; // 60분 씬 중엔 큰 하트 건드리지 않음
+      }
+      if (is60Scene) return;
+
+      const filled = (sec / 60) * HEART_H;
+      mask.setAttribute('y', HEART_TOP);
+      mask.setAttribute('height', HEART_H - filled);
+    }
+
+    function updateSmallHeart(sec) {
+      if (!is60Scene) return;
+
+      if (sec === 0) {
+        // 60분 씬의 두 번째 분 0초 → 씬 종료
+        exit60Scene();
+        return; // is60Scene이 false가 됐으므로 updateBigHeart는 정상 동작 안 함
+      }
+      if (sec === 1 && is60Scene) {
+        // 작은 하트 차오르기 시작 (리셋은 이미 enter60Scene에서 함)
+      }
+
+      const filled = (sec / 60) * SMALL_HEART_H;
+      smallMask.setAttribute('y', SMALL_HEART_TOP);
+      smallMask.setAttribute('height', SMALL_HEART_H - filled);
+    }
+
+    function tick() {
+      const now = new Date();
+      const sec = now.getSeconds();
+
+      if (sec !== prevSec) {
+        prevSec = sec;
+        // 60분 씬 종료가 먼저 처리되어야 큰 하트가 꼬이지 않음
+        updateSmallHeart(sec);
+        updateBigHeart(sec);
+      }
+    }
+
+    // 초기 렌더
+    updateDino(dinoMin);
+    tick();
+    setInterval(tick, 100);
+  </script>
+</body>
+</html>
